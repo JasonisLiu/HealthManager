@@ -1,0 +1,13 @@
+.reminder-item {
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #efefef;
+}
+
+.reminder-item:last-child {
+  border-bottom: none;
+}
+
+.meta {
+  color: #86909c;
+  font-size: 24rpx;
+}

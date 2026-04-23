@@ -1,0 +1,12 @@
+<view class="card">
+  <view class="section-title">家庭成员</view>
+  <view wx:for="{{members}}" wx:key="id" class="member-item">
+    <view>{{item.name}}（{{item.relation}}）</view>
+    <button size="mini" data-id="{{item.id}}" bindtap="switchMember">设为当前成员</button>
+  </view>
+  <view wx:if="{{!members.length}}">暂无成员</view>
+</view>
+
+<view class="card">
+  <button type="primary" bindtap="addMockMember">新增示例成员</button>
+</view>

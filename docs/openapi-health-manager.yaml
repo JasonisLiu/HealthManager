@@ -1,0 +1,298 @@
+openapi: 3.0.3
+info:
+  title: Health Manager API
+  version: 1.0.0
+servers:
+  - url: https://api.healthmanager.local
+paths:
+  /api/members:
+    get:
+      summary: List family members
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvelopeMemberList"
+    post:
+      summary: Create a family member
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FamilyMember"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvelopeMember"
+  /api/visits:
+    get:
+      summary: List visit records
+      parameters:
+        - in: query
+          name: memberId
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvelopeVisitList"
+    post:
+      summary: Create a visit record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VisitRecord"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvelopeVisit"
+  /api/documents:
+    get:
+      summary: List medical documents
+      parameters:
+        - in: query
+          name: memberId
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvelopeDocumentList"
+    post:
+      summary: Create medical document metadata
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MedicalDocument"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvelopeDocument"
+  /api/reminders:
+    get:
+      summary: List reminders
+      parameters:
+        - in: query
+          name: memberId
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvelopeReminderList"
+    post:
+      summary: Create reminder task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReminderTask"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvelopeReminder"
+  /api/stats/overview:
+    get:
+      summary: Fetch member health overview
+      parameters:
+        - in: query
+          name: memberId
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvelopeStat"
+components:
+  schemas:
+    EnvelopeBase:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 0
+        message:
+          type: string
+          example: ok
+        requestId:
+          type: string
+    FamilyMember:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        relation:
+          type: string
+        gender:
+          type: string
+        birthday:
+          type: string
+    VisitRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        memberId:
+          type: string
+        visitDate:
+          type: string
+        hospital:
+          type: string
+        department:
+          type: string
+        doctor:
+          type: string
+        diagnosis:
+          type: string
+        fee:
+          type: number
+        notes:
+          type: string
+    MedicalDocument:
+      type: object
+      properties:
+        id:
+          type: string
+        memberId:
+          type: string
+        type:
+          type: string
+          enum: [medical_record, prescription, health_check]
+        fileName:
+          type: string
+        uploadAt:
+          type: string
+        visitId:
+          type: string
+    ReminderTask:
+      type: object
+      properties:
+        id:
+          type: string
+        memberId:
+          type: string
+        type:
+          type: string
+          enum: [revisit, medicine, checkup]
+        title:
+          type: string
+        remindAt:
+          type: string
+        status:
+          type: string
+    HealthStatOverview:
+      type: object
+      properties:
+        visitCount:
+          type: integer
+        documentCount:
+          type: integer
+        pendingReminderCount:
+          type: integer
+        totalFee:
+          type: number
+    EnvelopeMember:
+      allOf:
+        - $ref: "#/components/schemas/EnvelopeBase"
+        - type: object
+          properties:
+            data:
+              $ref: "#/components/schemas/FamilyMember"
+    EnvelopeMemberList:
+      allOf:
+        - $ref: "#/components/schemas/EnvelopeBase"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/FamilyMember"
+    EnvelopeVisit:
+      allOf:
+        - $ref: "#/components/schemas/EnvelopeBase"
+        - type: object
+          properties:
+            data:
+              $ref: "#/components/schemas/VisitRecord"
+    EnvelopeVisitList:
+      allOf:
+        - $ref: "#/components/schemas/EnvelopeBase"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/VisitRecord"
+    EnvelopeDocument:
+      allOf:
+        - $ref: "#/components/schemas/EnvelopeBase"
+        - type: object
+          properties:
+            data:
+              $ref: "#/components/schemas/MedicalDocument"
+    EnvelopeDocumentList:
+      allOf:
+        - $ref: "#/components/schemas/EnvelopeBase"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/MedicalDocument"
+    EnvelopeReminder:
+      allOf:
+        - $ref: "#/components/schemas/EnvelopeBase"
+        - type: object
+          properties:
+            data:
+              $ref: "#/components/schemas/ReminderTask"
+    EnvelopeReminderList:
+      allOf:
+        - $ref: "#/components/schemas/EnvelopeBase"
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: "#/components/schemas/ReminderTask"
+    EnvelopeStat:
+      allOf:
+        - $ref: "#/components/schemas/EnvelopeBase"
+        - type: object
+          properties:
+            data:
+              $ref: "#/components/schemas/HealthStatOverview"

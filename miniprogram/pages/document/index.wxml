@@ -1,0 +1,12 @@
+<view class="card">
+  <view class="section-title">病历/处方/体检报告</view>
+  <view wx:for="{{documents}}" wx:key="id" class="doc-item">
+    <view>{{item.type}} - {{item.fileName}}</view>
+    <view class="doc-meta">{{item.uploadAt}}</view>
+  </view>
+  <view wx:if="{{!documents.length}}">当前成员暂无文档</view>
+</view>
+
+<view class="card">
+  <button type="primary" bindtap="uploadMock">模拟上传一份文档</button>
+</view>

@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "miniprogram/pages/home/index",
+    "miniprogram/pages/visit/index",
+    "miniprogram/pages/document/index",
+    "miniprogram/pages/member/index",
+    "miniprogram/pages/reminder/index",
+    "miniprogram/pages/stats/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "健康管理",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

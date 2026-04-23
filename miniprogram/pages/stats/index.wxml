@@ -1,0 +1,7 @@
+<view class="card">
+  <view class="section-title">健康统计概览</view>
+  <view class="stat-row">门诊次数：{{overview.visitCount}}</view>
+  <view class="stat-row">文档数量：{{overview.documentCount}}</view>
+  <view class="stat-row">待办提醒：{{overview.pendingReminderCount}}</view>
+  <view class="stat-row">累计费用：¥{{overview.totalFee}}</view>
+</view>

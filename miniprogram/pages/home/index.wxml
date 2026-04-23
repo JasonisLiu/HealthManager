@@ -1,0 +1,23 @@
+<view class="card">
+  <view class="section-title">家庭成员</view>
+  <view wx:if="{{!members.length}}">暂无成员，请先新增</view>
+  <picker
+    wx:if="{{members.length}}"
+    mode="selector"
+    range="{{members}}"
+    range-key="name"
+    bindchange="onMemberChange"
+    value="{{currentMemberIndex}}"
+  >
+    <view>当前成员：{{members[currentMemberIndex].name}}</view>
+  </picker>
+</view>
+
+<view class="card">
+  <view class="section-title">快捷入口</view>
+  <button bindtap="goMember">管理家庭成员</button>
+  <button type="primary" bindtap="goVisit">新增就诊记录</button>
+  <button bindtap="goDocument">上传文档</button>
+  <button bindtap="goReminder">提醒中心</button>
+  <button bindtap="goStats">健康统计</button>
+</view>

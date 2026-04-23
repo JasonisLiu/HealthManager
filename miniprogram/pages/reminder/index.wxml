@@ -1,0 +1,12 @@
+<view class="card">
+  <view class="section-title">提醒任务</view>
+  <view wx:for="{{reminders}}" wx:key="id" class="reminder-item">
+    <view>{{item.title}}（{{item.type}}）</view>
+    <view class="meta">{{item.remindAt}} | {{item.status}}</view>
+  </view>
+  <view wx:if="{{!reminders.length}}">当前成员暂无提醒</view>
+</view>
+
+<view class="card">
+  <button type="primary" bindtap="addMockReminder">新增示例提醒</button>
+</view>

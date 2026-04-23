@@ -1,0 +1,12 @@
+<view class="card">
+  <view class="section-title">门诊记录（示例）</view>
+  <view wx:for="{{records}}" wx:key="id" class="record-item">
+    <view>{{item.visitDate}} | {{item.hospital}}</view>
+    <view>{{item.department}} | {{item.diagnosis}} | ¥{{item.fee}}</view>
+  </view>
+  <view wx:if="{{!records.length}}">当前成员暂无就诊记录</view>
+</view>
+
+<view class="card">
+  <button type="primary" bindtap="addMockRecord">新增一条示例记录</button>
+</view>
